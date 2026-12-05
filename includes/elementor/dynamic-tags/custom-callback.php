@@ -9,24 +9,6 @@ use Elementor\Plugin;
 use ElementorPro\Modules\DynamicTags\Module;
 
 /**
- * Fonctions que la balise « Custom Callback » a le droit d'appeler.
- *
- * L'ancienne balise appelait n'importe quelle fonction PHP saisie dans
- * Elementor. Ici, seule une liste de fonctions du plugin est acceptée.
- * Pour en ajouter une : filtre « on_dynamic_tags_allowed_callbacks ».
- *
- * @return string[]
- */
-function on_dynamic_tags_allowed_callbacks()
-{
-    return (array) apply_filters('on_dynamic_tags_allowed_callbacks', [
-        'on_lien_ressources',
-        'on_magazine_title',
-        'on_url_ressources',
-    ]);
-}
-
-/**
  * Balise « Custom Callback » : affiche le résultat d'une fonction du plugin
  * (jusqu'à trois paramètres, eux-mêmes pouvant être dynamiques).
  */

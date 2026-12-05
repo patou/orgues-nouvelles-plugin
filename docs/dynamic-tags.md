@@ -2,7 +2,7 @@
 
 Le plugin « Dynamic Tags » (fork RTO) n'est plus nécessaire : les balises que le site utilise réellement sont maintenant dans ce plugin, avec le même nom interne. Les modèles et pages Elementor existants n'ont donc pas à être modifiés.
 
-Fichiers : `includes/elementor/dynamic-tags/` (chargé si Elementor est actif).
+Fichiers : `includes/elementor/dynamic-tags/` (chargé si Elementor est actif). Test : `tests/DynamicTagsTest.php`.
 
 ## Balises reprises
 
@@ -17,6 +17,18 @@ Relevé fait sur le site de test (copie de la production) en cherchant `dynamic-
 | Pods Field Relation Permalink | `dynamic-tags-pods-relation-permalink` | modèles « CD », « CD EN », « Page Magazine archivé » |
 
 Les autres balises du plugin d'origine n'apparaissent dans aucun modèle ni page : elles ne sont pas reprises.
+
+## Nouvelles balises à la place de Custom Callback
+
+Trois balises dédiées remplacent les trois appels faits par « Custom Callback » (`includes/elementor/dynamic-tags/ressources-tags.php`). « Custom Callback » reste disponible pour la compatibilité : rien ne casse tant qu'on ne change pas les modèles.
+
+| Fonction appelée | Nouvelle balise (groupe Site) | Modèles à modifier |
+| --- | --- | --- |
+| `on_lien_ressources` | « Lien de la ressource » (`on-lien-ressources`) | « Boucle ressources », « Boucle résultat recherche » |
+| `on_magazine_title` | « Titre du numéro » (`on-magazine-title`) | « Boucle résultat recherche » (les paramètres `magazine` et `1` n'étaient pas utilisés par la fonction) |
+| `on_url_ressources` | « Adresse avec la recherche » (`on-url-ressources`) | « Ressources Conteneur » et « Resources Conteneur EN » (une balise par catégorie : audio, partitions, photos…) |
+
+Dans chaque modèle, remplacer la balise dynamique « Custom Callback » par la nouvelle. Pour « Adresse avec la recherche », mettre l'adresse de catégorie (ex. `/en/resource-kind/audio/`) dans le champ « Adresse » et garder le texte de repli.
 
 ## Différence avec l'ancien plugin
 
