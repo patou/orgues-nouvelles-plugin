@@ -100,6 +100,7 @@ function on_load_plugin() {
     require_once(__DIR__ . '/includes/frontend/shortcode.php');
     if (is_plugin_active('elementor/elementor.php')) {
         require_once(__DIR__ . '/includes/frontend/elementor-image-lightbox.php');
+        require_once(__DIR__ . '/includes/elementor/dynamic-tags/bootstrap.php');
     }
     if (is_plugin_active('woocommerce/woocommerce.php')) {
         require_once(__DIR__ . '/includes/frontend/form-login.php');
