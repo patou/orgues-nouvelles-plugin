@@ -53,3 +53,29 @@ Remplace le bloc HTML provisoire des modèles. À glisser dans le modèle de pag
 - Les textes sont écrits en français avec le système de traduction de WordPress (domaine `orgues-nouvelles`) ; l’anglais est dans `languages/orgues-nouvelles-en_GB.po`. Les enregistrements sont repérés par les liens `.mp3` du PDF.
 - Pas d'extrait pour les visiteurs sans droit dans cette première version.
 - Fichiers : `includes/elementor/widgets/online-reader.php`, `assets/js/online-reader.js`, `assets/css/online-reader.css` (PDF.js 3.11.174 depuis cdnjs, chargé seulement quand l'élément est sur la page).
+
+## Boutons d'un numéro selon la situation du visiteur
+
+Pour poser les mêmes boutons dans les modèles de page d'un numéro (magazine ou cahier), le réglage « Abonnés Magazines » (onglet Avancé de tout élément Elementor, liste « Visibilité aux magazines ») propose les choix suivants : visiteur non connecté ; ne peut pas lire et la version numérique est en vente (non connecté ou sans droit : l'achat ne demande pas de compte) ; connecté avec droit de lire (abonné, acheteur, numéro gratuit) ; PDF téléchargeable gratuitement. Le droit est celui de la lecture en ligne. Dans l'éditeur, tout reste visible.
+
+Un choix « ne peut pas lire (non connecté ou sans droit) » sert à proposer l'extrait PDF du numéro (champ « pdf_sommaire » de la page) avec un second élément Lecteur PDF en ligne, de type « document », dont l'adresse du PDF est ce champ : l'extrait se lit sans compte ni droit.
+
+Un cinquième choix, « ne peut pas lire et la version papier est en vente » (visiteur non connecté ou sans droit), sert au bouton d'achat du papier : le produit papier est un produit publié, ni virtuel ni téléchargeable, dont le champ « Magazine » désigne la page du numéro (ce champ donne aussi l'accès en ligne après l'achat). Balise « Fiche de la version papier ».
+
+Un choix « ne peut pas lire et un extrait existe » (`on_situation_extrait`) combine les deux : le bouton « Lire l'extrait » ne s'affiche que si le numéro a un fichier dans le champ « pdf_sommaire », et jamais pour un lecteur qui a les droits. Un numéro sans extrait n'affiche donc rien.
+
+Le conteneur du bloc porte la classe CSS « on-actions » : le plugin donne alors la même largeur, hauteur et police à tous ses boutons.
+
+La balise « Page du magazine du cahier de partitions » donne l'adresse de la page du magazine dont le champ « page_partitions » désigne la page du cahier affichée (lien « Voir Orgues Nouvelles n°N » de la page du cahier).
+
+La balise « Extrait PDF du numéro » donne l'adresse (du site courant) du fichier du champ « pdf_sommaire », à mettre dans l'adresse du PDF de ce second lecteur.
+
+Les balises « Page du CD du numéro » et « Page du cahier de partitions du numéro » donnent l'adresse des pages reliées par les champs « page_cd » et « page_partitions », pour rendre cliquables l'image et le titre du CD et du cahier.
+
+Les balises « Image du CD du numéro » et « Image du cahier de partitions du numéro » donnent l'image à la une de ces deux pages, pour que les images de la fiche suivent le numéro affiché.
+
+Le code court `[on_playlist_cd]` (widget « Code court » d'Elementor) affiche, sur la page du numéro, le lecteur de pistes du CD (même lecteur Cue que la page du CD).
+
+Deux balises dynamiques s'ajoutent aux adresses de lecture et de téléchargement : « Fiche du numéro (boutique) » (produit du champ Téléchargement) et « Adresse de connexion (retour sur cette page) ».
+
+Un acheteur d'un numéro payant n'a pas de bouton « Télécharger » : le téléchargement gratuit refuse les produits payants. Il télécharge depuis « Mon compte ».
