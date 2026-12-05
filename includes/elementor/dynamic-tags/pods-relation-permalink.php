@@ -27,22 +27,22 @@ class ON_Dynamic_Tag_Pods_Relation_Permalink extends Pods_URL
     {
         $key = $this->get_settings('key');
         if (empty($key)) {
-            return false;
+            return '';
         }
 
         $parts = explode(':', $key);
         if (count($parts) < 3) {
-            return [];
+            return '';
         }
         list($pod_name, , $meta_key) = $parts;
         $pod = pods($pod_name, get_the_ID());
         if (false === $pod) {
-            return [];
+            return '';
         }
 
         $link = $pod->field($meta_key);
-        if (empty($link['pod_item_id'])) {
-            return [];
+        if (!is_array($link) || empty($link['pod_item_id'])) {
+            return '';
         }
 
         $value = get_permalink($link['pod_item_id']);
@@ -50,7 +50,7 @@ class ON_Dynamic_Tag_Pods_Relation_Permalink extends Pods_URL
             $value = $this->get_settings('fallback');
         }
 
-        return wp_kses_post($value);
+        return wp_kses_post((string) $value);
     }
 
     protected function register_controls()

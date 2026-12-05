@@ -84,11 +84,11 @@ class ON_Dynamic_Tag_Custom_Callback extends \Elementor\Core\DynamicTags\Tag
             }
         }
 
-        $args = [];
-        foreach ($params as $value) {
-            if (!empty($value)) {
-                $args[] = $value;
-            }
+        // Garde la position des paramètres : seuls les paramètres vides en fin de liste sont retirés
+        // (« 0 » reste une valeur valide).
+        $args = array_values($params);
+        while ($args && ($args[count($args) - 1] === '' || $args[count($args) - 1] === null)) {
+            array_pop($args);
         }
 
         $value = call_user_func_array($function, $args);

@@ -48,8 +48,8 @@ class ON_Dynamic_Tag_Cookies extends \Elementor\Core\DynamicTags\Tag
         if (!is_string($key) || $key === '') {
             return;
         }
-        $value = filter_input(INPUT_COOKIE, $key);
-        echo wp_kses_post((string) $value);
+        $value = isset($_COOKIE[$key]) && is_string($_COOKIE[$key]) ? wp_unslash($_COOKIE[$key]) : '';
+        echo wp_kses_post($value);
     }
 
     public function get_panel_template_setting_key()
@@ -60,8 +60,8 @@ class ON_Dynamic_Tag_Cookies extends \Elementor\Core\DynamicTags\Tag
     private function get_cookie_names()
     {
         $names = [];
-        foreach ($_COOKIE as $key => $val) {
-            $key = esc_attr($key);
+        foreach (array_keys($_COOKIE) as $key) {
+            $key = (string) $key;
             $names[$key] = $key;
         }
         return $names;
