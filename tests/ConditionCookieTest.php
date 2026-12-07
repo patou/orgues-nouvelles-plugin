@@ -7,6 +7,9 @@ require_once dirname( __DIR__ ) . '/includes/elementor/conditions/cookie.php';
 
 /**
  * Règles de la condition d'affichage Elementor « Cookie ».
+ *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
  */
 class ConditionCookieTest extends TestCase {
 
