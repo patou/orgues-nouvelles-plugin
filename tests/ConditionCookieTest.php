@@ -2,9 +2,6 @@
 
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/wp-stubs.php';
-require_once dirname( __DIR__ ) . '/includes/elementor/conditions/cookie.php';
-
 /**
  * Règles de la condition d'affichage Elementor « Cookie ».
  *
@@ -14,6 +11,11 @@ require_once dirname( __DIR__ ) . '/includes/elementor/conditions/cookie.php';
 class ConditionCookieTest extends TestCase {
 
 	protected function setUp(): void {
+		// Stubs et fichier testé chargés dans le processus du test, pour ne pas gêner les autres fichiers de test.
+		if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', sys_get_temp_dir() . '/' ); }
+		if ( ! function_exists( '__' ) ) { function __( $text, $domain = 'default' ) { return $text; } }
+		if ( ! function_exists( 'add_action' ) ) { function add_action() {} }
+		require_once dirname( __DIR__ ) . '/includes/elementor/conditions/cookie.php';
 		$_COOKIE = array();
 	}
 
