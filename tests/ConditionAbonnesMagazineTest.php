@@ -2,33 +2,6 @@
 
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/wp-stubs.php';
-
-if ( ! function_exists( 'get_current_user_id' ) ) { function get_current_user_id() { return 7; } }
-if ( ! function_exists( 'pods_field' ) ) {
-	function pods_field( $name, $single = false ) { return $GLOBALS['on_test_pods'][ $name ] ?? ''; }
-}
-if ( ! class_exists( 'ON_Test_Pod' ) ) {
-	/** Pod simulé : renvoie les listes de numéros de l'utilisateur. */
-	class ON_Test_Pod {
-		private $type;
-		private $id;
-		public function __construct( $type, $id ) { $this->type = $type; $this->id = $id; }
-		public function get_field( $name ) {
-			if ( 'user' === $this->type ) {
-				$ids = $GLOBALS['on_test_user_fields'][ $name ] ?? array();
-				return array_map( function ( $numero ) { return array( 'ID' => $numero ); }, $ids );
-			}
-			return $this->id; // Pour un magazine, l'ID de test est son numéro.
-		}
-	}
-}
-if ( ! function_exists( 'pods' ) ) {
-	function pods( $type, $id ) { return new ON_Test_Pod( $type, $id ); }
-}
-
-require_once dirname( __DIR__ ) . '/includes/products/restrict-magazines.php';
-
 /**
  * Règle partagée par l'ancienne section « Abonnés Magazines » et la condition d'affichage Elementor.
  *
@@ -37,7 +10,42 @@ require_once dirname( __DIR__ ) . '/includes/products/restrict-magazines.php';
  */
 class ConditionAbonnesMagazineTest extends TestCase {
 
+	/**
+	 * Déclare les fonctions simulées et charge le fichier testé. Fait dans le processus du test
+	 * (et non à la collecte) pour ne pas gêner les autres fichiers de test.
+	 */
+	private function load_code() {
+		if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', sys_get_temp_dir() . '/' ); }
+		if ( ! function_exists( '__' ) ) { function __( $text, $domain = 'default' ) { return $text; } }
+		if ( ! function_exists( 'add_action' ) ) { function add_action() {} }
+		if ( ! function_exists( 'get_current_user_id' ) ) { function get_current_user_id() { return 7; } }
+		if ( ! function_exists( 'pods_field' ) ) {
+			function pods_field( $name, $single = false ) { return $GLOBALS['on_test_pods'][ $name ] ?? ''; }
+		}
+		if ( ! class_exists( 'ON_Test_Pod' ) ) {
+			/** Pod simulé : renvoie les listes de numéros de l'utilisateur. */
+			class ON_Test_Pod {
+				private $type;
+				private $id;
+				public function __construct( $type, $id ) { $this->type = $type; $this->id = $id; }
+				public function get_field( $name ) {
+					if ( 'user' === $this->type ) {
+						$ids = $GLOBALS['on_test_user_fields'][ $name ] ?? array();
+						return array_map( function ( $numero ) { return array( 'ID' => $numero ); }, $ids );
+					}
+					return $this->id; // Pour un magazine, l'ID de test est son numéro.
+				}
+			}
+		}
+		if ( ! function_exists( 'pods' ) ) {
+			function pods( $type, $id ) { return new ON_Test_Pod( $type, $id ); }
+		}
+		require_once dirname( __DIR__ ) . '/includes/core/orgues-nouvelles.php';
+		require_once dirname( __DIR__ ) . '/includes/products/restrict-magazines.php';
+	}
+
 	protected function setUp(): void {
+		$this->load_code();
 		$GLOBALS['on_test_pods']        = array();
 		$GLOBALS['on_test_user_fields'] = array();
 	}
