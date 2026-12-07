@@ -4,27 +4,42 @@ use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/wp-stubs.php';
 
+if ( ! function_exists( 'get_current_user_id' ) ) { function get_current_user_id() { return 7; } }
 if ( ! function_exists( 'pods_field' ) ) {
 	function pods_field( $name, $single = false ) { return $GLOBALS['on_test_pods'][ $name ] ?? ''; }
 }
-if ( ! function_exists( 'on_liste_numeros' ) ) {
-	function on_liste_numeros( $plans = array() ) {
-		$GLOBALS['on_test_plans_demandes'] = $plans;
-		return $GLOBALS['on_test_numeros'] ?? array();
+if ( ! class_exists( 'ON_Test_Pod' ) ) {
+	/** Pod simulé : renvoie les listes de numéros de l'utilisateur. */
+	class ON_Test_Pod {
+		private $type;
+		private $id;
+		public function __construct( $type, $id ) { $this->type = $type; $this->id = $id; }
+		public function get_field( $name ) {
+			if ( 'user' === $this->type ) {
+				$ids = $GLOBALS['on_test_user_fields'][ $name ] ?? array();
+				return array_map( function ( $numero ) { return array( 'ID' => $numero ); }, $ids );
+			}
+			return $this->id; // Pour un magazine, l'ID de test est son numéro.
+		}
 	}
+}
+if ( ! function_exists( 'pods' ) ) {
+	function pods( $type, $id ) { return new ON_Test_Pod( $type, $id ); }
 }
 
 require_once dirname( __DIR__ ) . '/includes/products/restrict-magazines.php';
 
 /**
  * Règle partagée par l'ancienne section « Abonnés Magazines » et la condition d'affichage Elementor.
+ *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
  */
 class ConditionAbonnesMagazineTest extends TestCase {
 
 	protected function setUp(): void {
-		$GLOBALS['on_test_pods']    = array();
-		$GLOBALS['on_test_numeros'] = array();
-		unset( $GLOBALS['on_test_plans_demandes'] );
+		$GLOBALS['on_test_pods']        = array();
+		$GLOBALS['on_test_user_fields'] = array();
 	}
 
 	public function test_access_is_unknown_without_issue_number() {
@@ -32,27 +47,30 @@ class ConditionAbonnesMagazineTest extends TestCase {
 	}
 
 	public function test_access_is_granted_when_issue_is_in_user_list() {
-		$GLOBALS['on_test_pods']['numero'] = 71;
-		$GLOBALS['on_test_numeros']        = array( 70, 71 );
+		$GLOBALS['on_test_pods']['numero']           = 71;
+		$GLOBALS['on_test_user_fields']['magazines'] = array( 70, 71 );
 		$this->assertTrue( on_magazine_acces_autorise( array( 'on' ) ) );
 	}
 
 	public function test_access_is_refused_when_issue_is_missing() {
-		$GLOBALS['on_test_pods']['numero'] = 72;
-		$GLOBALS['on_test_numeros']        = array( 70, 71 );
+		$GLOBALS['on_test_pods']['numero']           = 72;
+		$GLOBALS['on_test_user_fields']['magazines'] = array( 70, 71 );
 		$this->assertFalse( on_magazine_acces_autorise( array( 'on' ) ) );
 	}
 
-	public function test_selected_formulas_are_passed_to_the_list() {
-		$GLOBALS['on_test_pods']['numero'] = 71;
-		on_magazine_acces_autorise( array( 'oned', 'oneda' ) );
-		$this->assertSame( array( 'oned', 'oneda' ), $GLOBALS['on_test_plans_demandes'] );
+	public function test_selected_formula_limits_the_issues_counted() {
+		$GLOBALS['on_test_pods']['numero']           = 71;
+		$GLOBALS['on_test_user_fields']['magazines'] = array( 71 );
+		$this->assertFalse( on_magazine_acces_autorise( array( 'oneda' ) ) );
+		$GLOBALS['on_test_user_fields']['journals'] = array( 71 );
+		$this->assertTrue( on_magazine_acces_autorise( array( 'oneda' ) ) );
 	}
 
 	public function test_empty_selection_means_every_formula() {
-		$GLOBALS['on_test_pods']['numero'] = 71;
-		on_magazine_acces_autorise( '' );
-		$this->assertSame( array(), $GLOBALS['on_test_plans_demandes'] );
+		$GLOBALS['on_test_pods']['numero']          = 71;
+		$GLOBALS['on_test_user_fields']['journals'] = array( 71 );
+		$this->assertTrue( on_magazine_acces_autorise( '' ) );
+		$this->assertTrue( on_magazine_acces_autorise( array() ) );
 	}
 
 	public function test_comparator_is_and_is_not() {
