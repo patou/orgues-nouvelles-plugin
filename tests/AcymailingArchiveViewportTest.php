@@ -4,10 +4,27 @@ use PHPUnit\Framework\TestCase;
 
 if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', sys_get_temp_dir() . '/' ); }
 if ( ! function_exists( 'add_action' ) ) { function add_action() {} }
+if ( ! function_exists( 'acym_addMetadata' ) ) {
+	function acym_addMetadata( $meta, $data, string $name = 'name' ): void {
+		$GLOBALS['on_test_acym_metadata'][] = array( $meta, $data, $name );
+	}
+}
 
 require_once dirname( __DIR__ ) . '/includes/acymailing/archive-viewport.php';
 
 class AcymailingArchiveViewportTest extends TestCase {
+	private $original_get;
+
+	protected function setUp(): void {
+		$this->original_get = $_GET;
+		$GLOBALS['on_test_acym_metadata'] = array();
+	}
+
+	protected function tearDown(): void {
+		$_GET = $this->original_get;
+		unset( $GLOBALS['on_test_acym_metadata'] );
+	}
+
 	public function test_archive_page_is_recognised_in_both_languages() {
 		$fr = array( 'page' => 'acymailing_front', 'ctrl' => 'archive', 'task' => 'view', 'id' => '90', 'noheader' => '1' );
 		$en = array( 'page' => 'acymailing_front', 'ctrl' => 'archive', 'task' => 'view', 'id' => '91', 'userid' => '22334-CLE', 'language' => 'en-GB' );
@@ -23,16 +40,20 @@ class AcymailingArchiveViewportTest extends TestCase {
 		$this->assertFalse( on_acymailing_archive_is_request( array( 'page' => array( 'acymailing_front' ), 'ctrl' => 'archive', 'task' => 'view' ) ) );
 	}
 
-	public function test_viewport_tag_is_printed_only_on_archive_pages() {
+	public function test_viewport_metadata_is_added_on_archive_pages() {
 		$_GET = array( 'page' => 'acymailing_front', 'ctrl' => 'archive', 'task' => 'view', 'id' => '90' );
-		ob_start();
+		$this->expectOutputString( '' );
 		on_acymailing_archive_print_viewport();
-		$this->assertStringContainsString( 'name="viewport"', ob_get_clean() );
+		$this->assertSame(
+			array( array( 'viewport', 'width=device-width, initial-scale=1', 'name' ) ),
+			$GLOBALS['on_test_acym_metadata']
+		);
+	}
 
+	public function test_viewport_metadata_is_not_added_on_other_pages() {
 		$_GET = array( 'page' => 'acymailing_front', 'ctrl' => 'frontusers' );
-		ob_start();
+		$this->expectOutputString( '' );
 		on_acymailing_archive_print_viewport();
-		$this->assertSame( '', ob_get_clean() );
-		$_GET = array();
+		$this->assertSame( array(), $GLOBALS['on_test_acym_metadata'] );
 	}
 }

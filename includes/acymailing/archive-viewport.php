@@ -38,7 +38,7 @@ function on_acymailing_archive_print_viewport(): void {
 	if ( ! on_acymailing_archive_is_request( $_GET ) ) {
 		return;
 	}
-	echo '<meta name="viewport" content="width=device-width, initial-scale=1">' . "\n";
+	acym_addMetadata('viewport', 'width=device-width, initial-scale=1');
 }
 
 // Priorité 1 : avant qu'AcyMailing n'écrive la page d'archive et ne l'arrête.
