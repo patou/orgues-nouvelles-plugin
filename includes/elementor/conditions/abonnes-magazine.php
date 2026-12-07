@@ -59,6 +59,9 @@ class ON_Condition_Abonnes_Magazine extends Condition_Base
      */
     public function check($args): bool
     {
+        if (!is_array($args)) {
+            return true;
+        }
         $autorise = on_magazine_acces_autorise(isset($args['formules']) ? $args['formules'] : array());
         if ($autorise === null) {
             return true;

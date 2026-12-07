@@ -2,6 +2,20 @@
 
 use PHPUnit\Framework\TestCase;
 
+/** Pod simulé : renvoie les listes de numéros de l'utilisateur. */
+class ON_Test_Pod {
+	private $type;
+	private $id;
+	public function __construct( $type, $id ) { $this->type = $type; $this->id = $id; }
+	public function get_field( $name ) {
+		if ( 'user' === $this->type ) {
+			$ids = $GLOBALS['on_test_user_fields'][ $name ] ?? array();
+			return array_map( function ( $numero ) { return array( 'ID' => $numero ); }, $ids );
+		}
+		return $this->id; // Pour un magazine, l'ID de test est son numéro.
+	}
+}
+
 /**
  * Règle partagée par l'ancienne section « Abonnés Magazines » et la condition d'affichage Elementor.
  *
@@ -21,21 +35,6 @@ class ConditionAbonnesMagazineTest extends TestCase {
 		if ( ! function_exists( 'get_current_user_id' ) ) { function get_current_user_id() { return 7; } }
 		if ( ! function_exists( 'pods_field' ) ) {
 			function pods_field( $name, $single = false ) { return $GLOBALS['on_test_pods'][ $name ] ?? ''; }
-		}
-		if ( ! class_exists( 'ON_Test_Pod' ) ) {
-			/** Pod simulé : renvoie les listes de numéros de l'utilisateur. */
-			class ON_Test_Pod {
-				private $type;
-				private $id;
-				public function __construct( $type, $id ) { $this->type = $type; $this->id = $id; }
-				public function get_field( $name ) {
-					if ( 'user' === $this->type ) {
-						$ids = $GLOBALS['on_test_user_fields'][ $name ] ?? array();
-						return array_map( function ( $numero ) { return array( 'ID' => $numero ); }, $ids );
-					}
-					return $this->id; // Pour un magazine, l'ID de test est son numéro.
-				}
-			}
 		}
 		if ( ! function_exists( 'pods' ) ) {
 			function pods( $type, $id ) { return new ON_Test_Pod( $type, $id ); }
