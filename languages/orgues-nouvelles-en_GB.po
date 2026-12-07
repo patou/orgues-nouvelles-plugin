@@ -1473,3 +1473,43 @@ msgstr "Duplicate"
 #: includes/vignettes/duplication.php:149
 msgid "Vignette introuvable."
 msgstr "Vignette not found."
+
+#: includes/elementor/conditions/cookie.php
+msgid "Orgues Nouvelles"
+msgstr "Orgues Nouvelles"
+
+#: includes/elementor/conditions/cookie.php
+msgid "Est"
+msgstr "Is"
+
+#: includes/elementor/conditions/cookie.php
+msgid "N'est pas"
+msgstr "Is not"
+
+#: includes/elementor/conditions/cookie.php
+msgid "Contient"
+msgstr "Contains"
+
+#: includes/elementor/conditions/cookie.php
+msgid "Ne contient pas"
+msgstr "Does not contain"
+
+#: includes/elementor/conditions/cookie.php
+msgid "Existe"
+msgstr "Exists"
+
+#: includes/elementor/conditions/cookie.php
+msgid "N'existe pas"
+msgstr "Does not exist"
+
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Cookie"
+msgstr "Cookie"
+
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Nom du cookie"
+msgstr "Cookie name"
+
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Valeur"
+msgstr "Value"
