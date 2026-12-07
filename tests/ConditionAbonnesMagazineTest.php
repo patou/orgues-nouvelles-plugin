@@ -32,6 +32,7 @@ class ConditionAbonnesMagazineTest extends TestCase {
 		if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', sys_get_temp_dir() . '/' ); }
 		if ( ! function_exists( '__' ) ) { function __( $text, $domain = 'default' ) { return $text; } }
 		if ( ! function_exists( 'add_action' ) ) { function add_action() {} }
+		if ( ! function_exists( 'add_filter' ) ) { function add_filter() {} }
 		if ( ! function_exists( 'get_current_user_id' ) ) { function get_current_user_id() { return 7; } }
 		if ( ! function_exists( 'pods_field' ) ) {
 			function pods_field( $name, $single = false ) { return $GLOBALS['on_test_pods'][ $name ] ?? ''; }
