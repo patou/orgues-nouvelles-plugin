@@ -58,6 +58,9 @@ class ON_Condition_Cookie extends Condition_Base
      */
     public function check($args): bool
     {
+        if (!is_array($args)) {
+            return true;
+        }
         $nom = isset($args['nom']) ? $args['nom'] : '';
         // Sans nom de cookie, la condition ne filtre rien.
         if (trim((string) $nom) === '') {
