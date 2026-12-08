@@ -1493,3 +1493,25 @@ msgstr "Is not"
 #: includes/elementor/conditions/abonnes-magazine.php
 msgid "Formules"
 msgstr "Plans"
+#: includes/elementor/conditions/cookie.php
+msgid "Contient"
+msgstr "Contains"
+#: includes/elementor/conditions/cookie.php
+msgid "Ne contient pas"
+msgstr "Does not contain"
+#: includes/elementor/conditions/cookie.php
+msgid "Existe"
+msgstr "Exists"
+#: includes/elementor/conditions/cookie.php
+msgid "N'existe pas"
+msgstr "Does not exist"
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Cookie"
+msgstr "Cookie"
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Nom du cookie"
+msgstr "Cookie name"
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Valeur"
+msgstr "Value"
+
