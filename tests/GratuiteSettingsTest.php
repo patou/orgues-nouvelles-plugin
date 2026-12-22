@@ -4,12 +4,6 @@ use PHPUnit\Framework\TestCase;
 
 if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', sys_get_temp_dir() . '/' ); }
 
-$GLOBALS['on_gratuite_test_options'] = array();
-if ( ! function_exists( 'get_option' ) ) {
-    function get_option( $name, $default = false ) {
-        return $GLOBALS['on_gratuite_test_options'][ $name ] ?? $default;
-    }
-}
 if ( ! function_exists( 'apply_filters' ) ) {
     function apply_filters( $tag, $value ) { return $value; }
 }
@@ -19,6 +13,10 @@ require_once dirname( __DIR__ ) . '/includes/gratuite/settings.php';
 class GratuiteSettingsTest extends TestCase {
     protected function setUp(): void {
         $GLOBALS['on_gratuite_test_options'] = array();
+    }
+
+    protected function tearDown(): void {
+        unset( $GLOBALS['on_gratuite_test_options'] );
     }
 
     private function set( $field, $value ) {
