@@ -1763,32 +1763,17 @@ msgstr "Choose at least one item."
 msgid "Impossible d'ajouter un article. Réessayez."
 msgstr "Couldn't add an item. Try again."
 
-msgid ""
-msgstr ""
-
 msgid "épuisé"
 msgstr "sold out"
-
-msgid ""
-msgstr ""
 
 msgid "Papier épuisé"
 msgstr "Print sold out"
 
-msgid ""
-msgstr ""
-
 msgid "Titre du numéro (avant le numéro)"
 msgstr "Issue title (before the number)"
 
-msgid ""
-msgstr ""
-
 msgid "Titre"
 msgstr "Title"
-
-msgid ""
-msgstr ""
 
 msgid "Afficher le titre du numéro"
 msgstr "Show the issue title"
@@ -1963,7 +1948,7 @@ msgstr "Only if the visitor cannot read this issue and an excerpt exists"
 #: includes/usage/dynamic-tags.php
 msgid "Page du magazine du cahier de partitions"
 msgstr "Magazine page of the music booklet"
-#: includes/products/restrict-magazines.php
+#: includes/products/restrict-magazines.php includes/elementor/conditions/cookie.php
 msgid "Orgues Nouvelles"
 msgstr "Orgues Nouvelles"
 
@@ -1982,9 +1967,6 @@ msgstr "Is not"
 #: includes/elementor/conditions/abonnes-magazine.php
 msgid "Formules"
 msgstr "Plans"
-#: includes/elementor/conditions/cookie.php
-msgid "Orgues Nouvelles"
-msgstr "Orgues Nouvelles"
 
 #: includes/elementor/conditions/cookie.php
 msgid "Contient"
@@ -2017,3 +1999,47 @@ msgstr "Value"
 #: includes/gratuite/subscription-admin.php:46
 msgid "Acceptation interrompue : l'abonnement et la commande existent déjà. Cliquez sur « Accepter la demande » pour la terminer, rien ne sera créé en double."
 msgstr "Acceptance interrupted: the subscription and the order already exist. Click \"Accept the request\" to finish it, nothing will be created twice."
+
+#: includes/gratuite/requester-notice.php
+msgid "Orgues Nouvelles : demande d'abonnement gratuit déposée pour %s"
+msgstr "Orgues Nouvelles: free subscription request filed for %s"
+
+#: includes/gratuite/requester-notice.php
+msgid "Vous venez de déposer, depuis votre compte, une demande d'abonnement numérique gratuit à Orgues Nouvelles (offre pour les jeunes jusqu'à 26 ans) pour %s."
+msgstr "You have just submitted, from your account, a request for a free digital subscription to Orgues Nouvelles (offer for young people up to 26) for %s."
+
+#: includes/gratuite/requester-notice.php
+msgid "Un e-mail de confirmation vient d'être envoyé à l'adresse suivante :"
+msgstr "A confirmation e-mail has just been sent to the following address:"
+
+#: includes/gratuite/requester-notice.php
+msgid "Cette personne doit cliquer sur le lien qu'il contient dans les %d jours, sans quoi la demande et le document envoyé seront supprimés. Pensez à lui dire de vérifier ses courriers indésirables (spam)."
+msgstr "This person must click the link it contains within %d days, otherwise the request and the document sent will be deleted. Please remind them to check their junk (spam) folder."
+
+#: includes/gratuite/requester-notice.php
+msgid "Si cette adresse contient une erreur, la personne ne recevra pas le message : refaites alors une demande depuis le formulaire, en corrigeant l'adresse :"
+msgstr "If this address contains a mistake, the person will not receive the message: please submit the request again from the form, correcting the address:"
+
+#: includes/gratuite/requester-notice.php
+msgid "Bien cordialement,"
+msgstr "Kind regards,"
+
+#: includes/gratuite/requester-notice.php
+msgid "Demande faite par un autre compte"
+msgstr "Request made from another account"
+
+#: includes/gratuite/requester-notice.php
+msgid "Demande faite par la personne elle-même."
+msgstr "Request made by the person themselves."
+
+#: includes/gratuite/requester-notice.php
+msgid "Compte du demandeur introuvable (n° %d)."
+msgstr "Requester's account not found (no. %d)."
+
+#: includes/gratuite/requester-notice.php
+msgid "Compte n° %d"
+msgstr "Account no. %d"
+
+#: includes/gratuite/requester-notice.php
+msgid "À recontacter si la personne ne confirme pas sa demande."
+msgstr "To contact again if the person does not confirm their request."
